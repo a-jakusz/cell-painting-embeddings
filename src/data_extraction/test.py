@@ -5,6 +5,8 @@ from jump_portrait.fetch import get_item_location_metadata, get_jump_image
 from matplotlib import pyplot as plt
 import tifffile
 from src.utils import download_plate_csv, save_site_image
+from scipy import ndimage as ndi
+from skimage.filters import threshold_otsu
 
 # selected compounds, searched in JCP storage in website
 COMPOUNDS = {
@@ -94,3 +96,14 @@ print(
               pl.col("Metadata_Plate").n_unique().alias("n_plates"))
          .sort("n_compounds", descending=True)
 )
+
+def nucleus_diameter(dna):                       # dna: 2D-массив DNA-канала
+    g = ndi.gaussian_filter(dna.astype(float), 2)
+    lab, _ = ndi.label(g > threshold_otsu(g))
+    areas = np.bincount(lab.ravel())[1:]
+    areas = areas[(areas > 80) & (areas < 3000)]  # убираем мусор и слипшиеся ядра
+    return 2 * np.sqrt(np.median(areas) / np.pi)
+
+img1 = tifffile.imread(files='third_party/cloome/example/images/Hoechst.tif')
+print('my nucleus diameter:', nucleus_diameter(img[0]))
+print('reference nucleus diameter:', nucleus_diameter(img1))

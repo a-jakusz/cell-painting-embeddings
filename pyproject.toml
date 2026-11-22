@@ -17,6 +17,7 @@ dependencies = [
     "pandas>=2.3.3",
     "pillow>=11.3.0",
     "plotly>=7.1.0",
+    "scikit-image>=0.24.0",
     "tifffile>=2024.8.30",
     "timm>=1.0.30",
     "torch>=2.8.0",
