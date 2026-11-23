@@ -82,6 +82,15 @@ for name, jcp in COMPOUNDS.items():
 
 print(missing_source_7)
 
+prof = pl.read_parquet("data/profiles/raw/profiles_var_mad_int_featselect_harmony.parquet",
+    columns=["Metadata_Source", "Metadata_Plate", "Metadata_Well", "Metadata_JCP2022"])
+mine = prof.filter(pl.col("Metadata_JCP2022").is_in(list(COMPOUNDS.values())))
+cnt = mine.group_by("Metadata_Source", "Metadata_JCP2022").agg(pl.col("Metadata_Well").count().alias("wells"))
+print(cnt.group_by("Metadata_Source").agg(
+    pl.col("Metadata_JCP2022").count().alias("n_compounds"),
+    (pl.col("wells") >= 3).sum().alias("n_with_3plus"),
+    pl.col("wells").median().alias("median_wells")).sort("n_compounds", descending=True))
+
 # check, at which batch possibly all compounds are availabe -- 20210723_Run2 and 20210803_Run5
 frames = []
 for name, jcp in COMPOUNDS.items():
