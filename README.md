@@ -37,3 +37,18 @@ Analysis: umap-learn, scikit-learn, scipy · Plots: plotly
 ## Status
 
 Work in progress.
+
+Done so far:
+
+- [x] Compound selection and well list (`data/selected_wells.csv`)
+- [x] Image download: 5-channel TIFFs per well (`src/data_extraction/download_images.py`)
+- [x] CellProfiler profile download and per-well matching (`download_profiles.py`, `retrieve_csv.py`)
+- [x] CLOOME set-up (`third_party/cloome`), channel splitting and embedding run (`src/cloome_run`)
+- [x] UMAP visualisation with per-compound colours and DMSO KDE (`src/umap`)
+- [x] Sanity checks: image comparison against CLOOME example images (`image_comparison.py`) and CellProfiler data checks (`src/cellprofiler`)
+
+In progress / open:
+
+- [ ] UMAP for CellProfiler profiles, matched per well
+- [ ] Clustering of CellProfiler profiles with example images per cluster
+- [ ] Single `src/main.py` pipeline entry point (currently empty)
