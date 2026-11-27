@@ -61,3 +61,16 @@ def load_profiles(profiles_path, wells_path):
         pl.col('Metadata_Well').alias('well'),
         pl.concat_list(feats).alias('embedding'),
     )
+
+def dmso_distance(df):
+    # mean distance to the plate's DMSO centre, per compound
+    X = np.array(df['embedding'].to_list())
+    plates = df['plate'].to_numpy()
+    compounds = df['compound'].to_numpy()
+    dist = np.zeros(len(X))
+    for p in np.unique(plates):
+        on_plate = plates == p
+        centre = X[on_plate & (compounds == 'dmso')].mean(axis=0)
+        dist[on_plate] = np.linalg.norm(X[on_plate] - centre, axis=1)
+    for c in sorted(set(compounds), key=lambda c: dist[compounds == c].mean()):
+        print(f"{c}: {dist[compounds == c].mean():.3f}")

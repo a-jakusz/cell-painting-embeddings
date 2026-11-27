@@ -2,7 +2,7 @@ import umap
 import polars as pl
 import numpy as np
 import plotly.express as px
-from src.umap.utils import kde_dmso, average_among_well, normalize_by_dmso
+from src.umap.utils import kde_dmso, average_among_well, normalize_by_dmso, dmso_distance
 
 def build_umap():
     # reducer = umap.UMAP(metric='cosine', random_state=1)
@@ -10,6 +10,7 @@ def build_umap():
 
     df = pl.read_parquet("data/embeddings/embs.parquet")
     df = average_among_well(df)
+    dmso_distance(df)
     df = normalize_by_dmso(df)
 
     emb = np.array(df["embedding"].to_list())

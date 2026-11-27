@@ -1,12 +1,13 @@
 import umap
 import numpy as np
 import plotly.express as px
-from src.umap.utils import kde_dmso, load_profiles, normalize_by_dmso
+from src.umap.utils import kde_dmso, load_profiles, normalize_by_dmso, dmso_distance
 
 def build_umap():
     reducer = umap.UMAP(metric='euclidean', random_state=1)
 
     df = load_profiles("data/profiles/profiles_compound.parquet", "data/selected_wells.csv")
+    dmso_distance(df)
     df = normalize_by_dmso(df)
 
     emb = np.array(df["embedding"].to_list())
