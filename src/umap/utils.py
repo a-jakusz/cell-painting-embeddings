@@ -48,3 +48,16 @@ def kde_dmso(emb_umap, compounds, fig):
         )
     )
     return fig
+
+def load_profiles(profiles_path, wells_path):
+    # keep only selected wells, features -> one 'embedding' list (same format as image embeddings)
+    keys = ['Metadata_Source', 'Metadata_Plate', 'Metadata_Well']
+    wells = pl.read_csv(wells_path).select(keys)
+    profiles = pl.read_parquet(profiles_path).join(wells, on=keys, how='semi')
+    feats = [c for c, t in profiles.schema.items() if t.is_float()]
+    return profiles.select(
+        pl.col('compound'),
+        pl.col('Metadata_Plate').alias('plate'),
+        pl.col('Metadata_Well').alias('well'),
+        pl.concat_list(feats).alias('embedding'),
+    )
