@@ -74,3 +74,9 @@ def dmso_distance(df):
         dist[on_plate] = np.linalg.norm(X[on_plate] - centre, axis=1)
     for c in sorted(set(compounds), key=lambda c: dist[compounds == c].mean()):
         print(f"{c}: {dist[compounds == c].mean():.3f}")
+
+def load_clustered(path):
+    # X_* features -> matrix, plus compound and cluster labels
+    df = pl.read_parquet(path)
+    feats = [c for c in df.columns if c.startswith('X_')]
+    return df.select(feats).to_numpy(), df['compound'].to_numpy(), df['cluster'].to_numpy()
