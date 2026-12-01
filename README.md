@@ -46,9 +46,8 @@ Done so far:
 - [x] CLOOME set-up (`third_party/cloome`), channel splitting and embedding run (`src/cloome_run`)
 - [x] UMAP visualisation with per-compound colours and DMSO KDE (`src/umap`)
 - [x] Sanity checks: image comparison against CLOOME example images (`image_comparison.py`) and CellProfiler data checks (`src/cellprofiler`)
+- [x] UMAP for CellProfiler profiles, matched per well
+- [x] Clustering of CellProfiler profiles with example images per cluster
 
 In progress / open:
-
-- [ ] UMAP for CellProfiler profiles, matched per well
-- [ ] Clustering of CellProfiler profiles with example images per cluster
 - [ ] Single `src/main.py` pipeline entry point (currently empty)
