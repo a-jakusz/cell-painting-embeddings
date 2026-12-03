@@ -13,24 +13,24 @@ def build_umap(cluster_dmso=True):
     emb = np.array(df["embedding"].to_list())
 
     # umap to 10 dims -> hdbscan for cluster labels
-    emb_10 = umap.UMAP(
+    emb_8 = umap.UMAP(
         n_components=8,
         metric='euclidean',
         n_neighbors=10,
         min_dist=0.0,
-        random_state=3
+        random_state=1
     ).fit_transform(emb)
     labels = HDBSCAN(
         min_cluster_size=3,
         min_samples=4,
         cluster_selection_method='leaf'
-    ).fit_predict(emb_10)
+    ).fit_predict(emb_8)
 
     df = df.with_columns(pl.Series("cluster", labels))
     print(df.group_by("cluster").agg(pl.col("compound").count().alias("wells"), pl.col("compound").unique().alias("compounds")).sort("cluster"))
 
     # basic umap to 2 dims just for visualisation
-    emb_2 = umap.UMAP(n_components=2, metric='cosine', random_state=3).fit_transform(emb)
+    emb_2 = umap.UMAP(n_components=2, metric='cosine', random_state=1).fit_transform(emb)
 
     compounds = df['compound'].to_numpy()
     clusters = labels.astype(str)
@@ -38,6 +38,7 @@ def build_umap(cluster_dmso=True):
     # points are coloured by cluster (-1 is noise)
     fig = px.scatter(
         x=emb_2[:, 0], y=emb_2[:, 1], color=clusters, hover_name=compounds,
+        title='Klastrowanie CellProfiler',
         color_discrete_sequence=px.colors.qualitative.Alphabet,
     )
     fig.show()

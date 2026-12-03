@@ -19,6 +19,7 @@ def build_umap():
     is_dmso = compounds == 'dmso'
     fig = px.scatter(
         x=emb_umap[~is_dmso, 0], y=emb_umap[~is_dmso, 1],
+        title='Reprezentacja CellProfiler',
         color=compounds[~is_dmso],
         color_discrete_sequence=px.colors.qualitative.Alphabet
     )
