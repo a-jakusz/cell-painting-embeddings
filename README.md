@@ -34,6 +34,11 @@ Python, managed with [uv](https://docs.astral.sh/uv/) (`uv sync`).
 Data: polars · Images: jump-portrait, tifffile · Embeddings: CLOOME (PyTorch)
 Analysis: umap-learn, scikit-learn, scipy · Plots: plotly
 
+## Graphics
+
+All the graphics can be found here:
+[link](https://a-jakusz.github.io/cell-painting-embeddings/)
+
 ## Status
 
 Work in progress.
