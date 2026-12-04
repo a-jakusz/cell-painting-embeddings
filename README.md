@@ -28,11 +28,30 @@ asks how well two different representations of that change capture it:
 4. **Compare**: same plots for CellProfiler profiles, matched per well
 5. **Cluster**: cluster CellProfiler profiles and show example images per cluster
 
+## Presentation
+Small presentation about the project in Polish.
+[![Presentation preview](graphics/presentation_preview.png)](graphics/compound_analysis.pdf)
+
 ## Stack
 
 Python, managed with [uv](https://docs.astral.sh/uv/) (`uv sync`).
 Data: polars · Images: jump-portrait, tifffile · Embeddings: CLOOME (PyTorch)
 Analysis: umap-learn, scikit-learn, scipy · Plots: plotly
+
+## Graphics
+
+All the graphics can be found here:
+[link](https://a-jakusz.github.io/cell-painting-embeddings/)
+
+2D UMAP for CLOOME embeddings:
+![cloome_umap](graphics/cloome_umap.png)
+
+2D UMAP for CellProfiler vectors:
+![profile_umap](graphics/profile_umap.png)
+
+2D UMAP for CellProfiler clusters:
+![cluster_umap](graphics/cluster_umap.png)
+
 
 ## Status
 
