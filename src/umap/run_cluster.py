@@ -43,4 +43,6 @@ def build_umap(cluster_dmso=True):
     )
     fig.show()
 
+    fig.write_html("docs/cluster.html", include_plotlyjs="cdn")
+
 build_umap(cluster_dmso=False)
