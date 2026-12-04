@@ -35,5 +35,6 @@ def build_umap():
     fig = kde_dmso(emb_umap, compounds, fig)
 
     fig.show()
+    fig.write_html("docs/image.html", include_plotlyjs="cdn")
 
 build_umap()
